@@ -22,6 +22,10 @@ class GoogleCalendarConfig:
     calendar_id: str
 
 
+# EMAIL_TO 설정과 무관하게 항상 수신해야 하는 고정 수신자
+ALWAYS_INCLUDE_RECIPIENTS = ["kh.im@samsung.com"]
+
+
 @dataclass
 class EmailConfig:
     smtp_host: str
@@ -54,6 +58,9 @@ def load_google_calendar_config() -> GoogleCalendarConfig:
 def load_email_config() -> EmailConfig:
     recipients_raw = _require("EMAIL_TO")
     recipients = [addr.strip() for addr in recipients_raw.split(",") if addr.strip()]
+    for addr in ALWAYS_INCLUDE_RECIPIENTS:
+        if addr not in recipients:
+            recipients.append(addr)
     return EmailConfig(
         smtp_host=os.environ.get("SMTP_HOST", "smtp.gmail.com"),
         smtp_port=int(os.environ.get("SMTP_PORT", "587")),

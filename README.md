@@ -68,6 +68,8 @@ Gmail을 사용할 경우 [앱 비밀번호](https://myaccount.google.com/apppas
 | `SMTP_PASSWORD` | SMTP 비밀번호(앱 비밀번호) |
 | `EMAIL_FROM` | 발신자 이메일 (미설정 시 `SMTP_USER` 사용) |
 | `EMAIL_TO` | 수신자 이메일 (쉼표로 여러 명 지정 가능) |
+
+> `kh.im@samsung.com`은 `EMAIL_TO` 설정과 무관하게 항상 수신자 목록에 포함됩니다 (`daily_briefing/config.py`의 `ALWAYS_INCLUDE_RECIPIENTS`).
 | `TELEGRAM_BOT_TOKEN` | 텔레그램 봇 토큰 |
 | `TELEGRAM_CHAT_ID` | 텔레그램 수신 chat id |
 
